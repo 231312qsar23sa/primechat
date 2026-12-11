@@ -234,7 +234,7 @@ const cred=await createUserWithEmailAndPassword(auth,email,password);
 const uid=cred.user.uid;
 await setDoc(doc(db,"users",uid),{
 uid,
-email,
+ 
 username,
 usernameLower:username,
 createdAt:serverTimestamp()
@@ -270,12 +270,12 @@ if(!snap.empty){
 currentUserDoc=snap.docs[0].data();
 }else{
 // create profile if missing
-currentUserDoc={uid:user.uid,email:user.email,username:user.email.split("@")[0],usernameLower:user.email.split("@")[0].toLowerCase(),createdAt:serverTimestamp()};
+currentUserDoc={uid:user.uid, username:user.email.split("@")[0],usernameLower:user.email.split("@")[0].toLowerCase(),createdAt:serverTimestamp()};
 await setDoc(doc(db,"users",user.uid),currentUserDoc);
 }
 }catch(e){
 console.error("Profile load error",e);
-currentUserDoc={uid:user.uid,email:user.email,username:user.email.split("@")[0]};
+currentUserDoc={uid:user.uid, username:user.email.split("@")[0]};
 }
 document.getElementById("current-user-display").textContent="@"+(currentUserDoc.username||"");
 showScreen("main-screen");
